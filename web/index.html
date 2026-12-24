@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Fund Shadow Studio：多智能体基金影子研究、自主策略建议与日频监测的本地交互工作台。"
+    />
+    <meta name="color-scheme" content="light" />
+    <title>影子研究台 · Fund Shadow Studio</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/polish.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#view">跳到主要内容</a>
+    <div class="app">
+      <aside class="sidebar" id="sidebar" aria-label="主导航">
+        <a class="brand" href="#/dashboard" aria-label="影子研究台首页">
+          <span id="brandMark"></span>
+          <span class="brand-copy">
+            <span class="brand-name">影子研究台</span>
+            <span class="brand-sub">FUND SHADOW STUDIO</span>
+          </span>
+        </a>
+        <nav class="nav" id="nav"></nav>
+        <div class="sidebar-foot">
+          <div class="sidebar-note">
+            <span class="sidebar-note-kicker">RESEARCH BOUNDARY</span>
+            <p>仅用于课程教学与研究，不连接真实券商，不构成投资建议。</p>
+          </div>
+          <div class="sidebar-meta">
+            <span>v<span id="versionLabel">2.0.0</span></span>
+            <span>本地 SQLite</span>
+          </div>
+        </div>
+      </aside>
+      <button
+        class="sidebar-scrim"
+        id="sidebarScrim"
+        type="button"
+        aria-label="关闭导航"
+        hidden
+      ></button>
+      <div class="main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-btn mobile-only" id="menuBtn" type="button" aria-label="打开导航">
+              <span id="menuIcon"></span>
+            </button>
+            <nav class="crumbs" id="crumbs" aria-label="面包屑"></nav>
+          </div>
+          <div class="topbar-right">
+            <button
+              class="cmd-trigger"
+              id="cmdTrigger"
+              type="button"
+              aria-label="快速跳转与命令面板"
+              title="快速跳转 (Ctrl+K)"
+            >
+              <span id="cmdTriggerIcon"></span>
+              <span class="cmd-trigger-label">快速跳转</span>
+              <kbd>Ctrl K</kbd>
+            </button>
+            <button class="job-indicator" id="jobIndicator" type="button" hidden></button>
+            <button
+              class="job-history-btn"
+              id="jobHistoryBtn"
+              type="button"
+              aria-label="查看任务记录"
+              aria-haspopup="dialog"
+              title="任务记录"
+            >
+              <span class="job-history-icon" id="jobHistoryIcon"></span>
+              <span class="job-history-label">任务记录</span>
+            </button>
+            <div class="source-switch" id="sourceSwitch" role="group" aria-label="数据源"></div>
+          </div>
+        </header>
+        <main class="view" id="view" tabindex="-1">
+          <div class="boot-loading">
+            <div class="boot-mark"></div>
+            <p>正在连接本地研究工作台…</p>
+          </div>
+        </main>
+        <footer class="site-foot">
+          <span>Fund Shadow Studio · 多智能体基金研究与日频监测工作台</span>
+          <span>指标均由运行时沙盒重算 · 历史结果不代表未来表现</span>
+        </footer>
+      </div>
+    </div>
+
+    <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+    <div class="drawer-layer" id="drawerLayer" hidden>
+      <div class="drawer-backdrop" data-drawer-backdrop></div>
+      <aside class="drawer-panel" id="drawerPanel" role="dialog" aria-modal="true"></aside>
+    </div>
+    <div class="cmd-layer" id="cmdLayer" hidden>
+      <div class="cmd-backdrop" data-cmd-backdrop></div>
+      <div class="cmd-panel" role="dialog" aria-modal="true" aria-label="快速跳转与命令面板">
+        <div class="cmd-head">
+          <span id="cmdSearchIcon"></span>
+          <input
+            class="cmd-input"
+            id="cmdInput"
+            type="text"
+            placeholder="搜索页面、数据源或快捷操作…"
+            autocomplete="off"
+          />
+          <span class="cmd-esc">ESC</span>
+        </div>
+        <div class="cmd-list" id="cmdList"></div>
+        <div class="cmd-foot">
+          <span><kbd>↑</kbd> <kbd>↓</kbd> 选择 · <kbd>↵</kbd> 执行</span>
+          <span>Fund Shadow Studio</span>
+        </div>
+      </div>
+    </div>
+    <dialog class="confirm-dialog" id="confirmDialog" aria-label="确认操作"></dialog>
+    <section class="job-dock" id="jobDock" aria-label="任务进度" hidden></section>
+    <script src="./js/boot-guard.js"></script>
+    <script type="module" src="./js/app.js"></script>
+    <script type="module" src="./js/interactions.js"></script>
+  </body>
+</html>
